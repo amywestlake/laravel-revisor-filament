@@ -61,8 +61,8 @@ class ListVersions extends ListRecords
             ])
             ->recordActions([
                 ActionGroup::make([
-                    ViewVersionAction::make('view'),
-                    RevertTableAction::make(),
+                    ViewVersion::make('view'),
+                    RevertTable::make(),
                     DeleteAction::make(),
                 ]),
             ])->modifyQueryUsing(function (Builder $query) use ($parent): Builder {
