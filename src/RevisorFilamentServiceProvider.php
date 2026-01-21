@@ -31,11 +31,7 @@ class RevisorFilamentServiceProvider extends PackageServiceProvider
                     ->askToStarRepoOnGitHub('indracollective/laravel-revisor-filament');
             });
 
-        $configFileName = $package->shortName();
-
-        if (file_exists($package->basePath("/../config/{$configFileName}.php"))) {
-            $package->hasConfigFile();
-        }
+        $package->hasConfigFile();
 
         if (file_exists($package->basePath('/../database/migrations'))) {
             $package->hasMigrations($this->getMigrations());

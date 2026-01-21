@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Indra\RevisorFilament\Filament;
 
+use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -61,8 +62,17 @@ class ListVersions extends ListRecords
             ])
             ->recordActions([
                 ActionGroup::make([
-                    ViewVersion::make('view'),
-                    RevertTable::make(),
+                    Action::make('view')
+                    ->label('View')
+                    ->icon('heroicon-o-eye')
+                    ->url(fn ($record) => static::$resource::getUrl(
+                        config('laravel-revisor-filament.view_page_url', 'view'),
+                        [
+                            'record' => $this->getRecord()->getRouteKey(),
+                            'version' => $record->getKey(),
+                        ]
+                    )),
+                    RevertAction::make(),
                     DeleteAction::make(),
                 ]),
             ])->modifyQueryUsing(function (Builder $query) use ($parent): Builder {
