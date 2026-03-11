@@ -66,7 +66,7 @@ class ListVersions extends ListRecords
                     ->label('View')
                     ->icon('heroicon-o-eye')
                     ->url(fn ($record) => static::$resource::getUrl(
-                        config('laravel-revisor-filament.view_page_url', 'view'),
+                        config('revisor-filament.view_page_url', 'view'),
                         [
                             'record' => $this->getRecord()->getRouteKey(),
                             'version' => $record->getKey(),
