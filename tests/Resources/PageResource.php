@@ -14,6 +14,9 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Indra\RevisorFilament\Filament\ListVersionsAction;
+use Indra\RevisorFilament\Filament\PublishAction;
+use Indra\RevisorFilament\Filament\UnPublishAction;
 use Indra\RevisorFilament\Filament\PublishBulkAction;
 use Indra\RevisorFilament\Filament\PublishInfoColumn;
 use Indra\RevisorFilament\Filament\StatusColumn;
@@ -61,9 +64,9 @@ class PageResource extends Resource
                     EditAction::make(),
                     DeleteAction::make(),
                     ActionGroup::make([
-                        PublishTableAction::make(),
-                        UnpublishTableAction::make(),
-                        ListVersionsTableAction::make(),
+                        PublishAction::make(),
+                        UnpublishAction::make(),
+                        ListVersionsAction::make(),
                     ])->dropdown(false),
                 ]),
             ])

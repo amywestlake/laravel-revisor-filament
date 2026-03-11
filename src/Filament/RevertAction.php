@@ -21,7 +21,9 @@ class RevertAction extends Action
                 $record->revertToVersion($livewire->version);
                 $action->success();
             })
-            ->hidden(fn () => $this->getRecord()->is_current)
+            ->hidden(function (HasRevisor $record, ViewVersion $livewire) {
+                return $record->version_number === $livewire->version;
+            })
             ->requiresConfirmation()
             ->successNotification(function (HasRevisor $record) {
                 return Notification::make()
