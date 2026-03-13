@@ -18,7 +18,8 @@ class ViewVersion extends ViewRecord
     public function getHeaderActions(): array
     {
         return [
-            RevertAction::make('revert'),
+            RevertAction::make()
+                ->record(fn () => $this->getVersionRecord()),
         ];
     }
 
@@ -31,7 +32,6 @@ class ViewVersion extends ViewRecord
         }
 
         $this->version = $version;
-
         $this->versionRecord = $this->resolveVersion($version);
     }
 

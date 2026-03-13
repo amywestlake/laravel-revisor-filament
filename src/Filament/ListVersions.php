@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Indra\RevisorFilament\Filament;
 
+use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -47,6 +48,9 @@ class ListVersions extends ListRecords
         return $table
             ->columns([
                 TextColumn::make('record_id'),
+                TextColumn::make('updated_at')
+                    ->label('Last updated')
+                    ->dateTime(),
                 TextColumn::make('version_number')
                     ->label('Version #'),
                 IconColumn::make('is_current')
@@ -61,8 +65,17 @@ class ListVersions extends ListRecords
             ])
             ->recordActions([
                 ActionGroup::make([
-                    ViewVersionAction::make('view'),
-                    RevertTableAction::make(),
+                    Action::make('view')
+                    ->label('View')
+                    ->icon('heroicon-o-eye')
+                    ->url(fn ($record) => static::$resource::getUrl(
+                        config('revisor-filament.view_page_url', 'view'),
+                        [
+                            'record' => $this->getRecord()->getRouteKey(),
+                            'version' => $record->getKey(),
+                        ]
+                    )),
+                    RevertAction::make(),
                     DeleteAction::make(),
                 ]),
             ])->modifyQueryUsing(function (Builder $query) use ($parent): Builder {

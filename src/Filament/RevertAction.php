@@ -17,11 +17,11 @@ class RevertAction extends Action
         parent::setUp();
 
         $this
-            ->action(function (HasRevisor $record, Action $action, ViewVersion $livewire) {
-                $record->revertToVersion($livewire->version);
+            ->action(function (HasRevisor $record, Action $action) {
+                $record->revertDraftToThisVersion();
                 $action->success();
             })
-            ->hidden(fn (ViewVersion $livewire) => $livewire->getVersionRecord()->is_current)
+            ->hidden(fn (HasRevisor $record) => $record->is_current)
             ->requiresConfirmation()
             ->successNotification(function (HasRevisor $record) {
                 return Notification::make()

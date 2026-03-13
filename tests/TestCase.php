@@ -11,6 +11,7 @@ use Filament\FilamentServiceProvider;
 use Filament\Forms\FormsServiceProvider;
 use Filament\Infolists\InfolistsServiceProvider;
 use Filament\Notifications\NotificationsServiceProvider;
+use Filament\Schemas\SchemasServiceProvider;
 use Filament\Support\SupportServiceProvider;
 use Filament\Tables\TablesServiceProvider;
 use Filament\Widgets\WidgetsServiceProvider;
@@ -36,18 +37,16 @@ class TestCase extends Orchestra
         parent::setUp();
 
         Factory::guessFactoryNamesUsing(
-            fn (
-                string $modelName
-            ) => 'Indra\\RevisorFilament\\Database\\Factories\\' . class_basename($modelName) . 'Factory'
+            fn (string $modelName) => 'Indra\\RevisorFilament\\Database\\Factories\\' . class_basename($modelName) . 'Factory'
         );
 
         $this->user = User::create(['name' => 'Test User', 'email' => 'test@example.com']);
         $this->actingAs($this->user);
     }
 
-    protected function getPackageProviders($app): array
+    protected function getPackageProviders($app)
     {
-        return [
+        $providers = [
             AdminPanelProvider::class,
             ActionsServiceProvider::class,
             BladeCaptureDirectiveServiceProvider::class,
@@ -58,19 +57,24 @@ class TestCase extends Orchestra
             InfolistsServiceProvider::class,
             LivewireServiceProvider::class,
             NotificationsServiceProvider::class,
+            SchemasServiceProvider::class,
             SupportServiceProvider::class,
             TablesServiceProvider::class,
             WidgetsServiceProvider::class,
             RevisorServiceProvider::class,
             RevisorFilamentServiceProvider::class,
         ];
+
+        sort($providers);
+
+        return $providers;
     }
 
     public function getEnvironmentSetUp($app): void
     {
-        config()->set('database.default', 'testing');
-        config()->set('revisor.default_context', RevisorContext::Draft);
-        config()->set('auth.providers.users.model', User::class);
+        $app['config']->set('database.default', 'testing');
+        $app['config']->set('revisor.default_context', RevisorContext::Draft);
+        $app['config']->set('auth.providers.users.model', User::class);
 
         $migration = include __DIR__ . '/database/migrations/create_test_tables.php';
         $migration->up();

@@ -1,6 +1,6 @@
 <?php
 
-use Indra\RevisorFilament\Filament\PublishTableAction;
+use Indra\RevisorFilament\Filament\PublishBulkAction;
 use Indra\RevisorFilament\Tests\Models\Page;
 use Indra\RevisorFilament\Tests\Resources\PageResource\Pages\ListPages;
 
@@ -11,7 +11,7 @@ it('bulk publishes records', function () {
     Page::create(['title' => 'two']);
 
     livewire(ListPages::class)
-        ->callTableBulkAction(PublishTableAction::class, Page::all());
+        ->callTableBulkAction(PublishBulkAction::class, Page::all());
 
     Page::all()->each(fn ($page) => expect($page->isPublished())->toBeTrue());
 });
